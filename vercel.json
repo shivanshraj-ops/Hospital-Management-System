@@ -1,9 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": { "api/*.js": { "maxDuration": 10 } },
+  "rewrites": [
+    { "source": "/api/notifications", "destination": "/api/dashboard?__fn=notifications" }
+  ],
   "headers": [
     { "source": "/api/(.*)", "headers": [
       { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, max-age=0" }
-    ]}
+    ] }
   ]
 }
